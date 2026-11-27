@@ -114,9 +114,9 @@ The initial MySQL configuration (128 MB InnoDB buffer pool) was the wrong tool f
 
 ## About the Author
 
-Pharmacy data professional with 10+ years working in 340B-covered hospitals and a Federally Qualified Health Center (FQHC). Currently pursuing a BS in Data Analytics at Southern New Hampshire University (4.0 GPA, President's List). Google Advanced Data Analytics certified.
+Certified Pharmacy Technician (CPhT) with 10+ years in pharmacy: oncology compounding, drug ordering and inventory at Florida Cancer Specialists, and earlier roles in 340B-covered hospitals and a Federally Qualified Health Center, including drug shortage forecasting at Tallahassee Memorial HealthCare. Pursuing a B.S. in Data Analytics at SNHU (4.0 GPA, President's List); Google Advanced Data Analytics certified.
 
-Open to Data Analyst roles in healthcare, managed care, and pharmacy benefit management.
+Open to data analyst roles in healthcare, managed care and pharmacy benefits.
 
 - GitHub: https://github.com/wmwilliamsjr
 - Email: wwilliamsjr56@yahoo.com
