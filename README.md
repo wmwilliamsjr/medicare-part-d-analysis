@@ -114,14 +114,14 @@ The initial MySQL configuration (128 MB InnoDB buffer pool) was the wrong tool f
 ## Run it
 
 1. Download **Medicare Part D Prescribers - by Provider and Drug** (2024 release) from [data.gov](https://catalog.data.gov/dataset/medicare-part-d-prescribers-by-provider-and-drug) and save it as `data/part_d_prescribers.csv` (about 4 GB; `data/` is not committed).
-2. In MySQL, create the `medicare_part_d` database and the `prescriber_drug` table.
+2. In MySQL, run `sql/00_create_table.sql` to create the `medicare_part_d` database and the `prescriber_drug` table (22 columns, indexed on state, NPI and generic name).
 3. Install packages and set your MySQL password for the terminal session (it is never stored in the code):
    ```
    pip install -r requirements.txt
    $env:MYSQL_PASSWORD = "your-password"      # Mac/Linux: export MYSQL_PASSWORD="your-password"
    ```
 4. Load the data (30-50 minutes): `cd python` then `python load_data.py`
-5. Run the queries in `sql/` in order (01 to 09).
+5. Run the analysis queries in `sql/` in order (01 to 09).
 6. Create the charts: `python visualize.py`
 7. Optional: `python export_florida.py` writes the Florida subset used in the Databricks notebook.
 
