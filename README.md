@@ -3,7 +3,6 @@
 **Author:** Wendell Williams Jr.
 **Tools:** MySQL, Python (pandas, matplotlib), Databricks (Spark SQL via Serverless Warehouse)
 **Dataset:** CMS Medicare Part D Prescribers - by Provider and Drug, 2024 (~28M rows)
-**Repository:** https://github.com/wmwilliamsjr/medicare-part-d-analysis
 
 ---
 
@@ -49,7 +48,7 @@ The single most powerful finding for managed-care strategy:
 | Brand | 22% | 91% | $601 |
 | Generic | 78% | 9% | $17 |
 
-A 35x cost-per-claim differential. The 91% brand-cost share exceeds historical norms (typically 75-85%), reflecting the GLP-1 explosion and continued biologic spending without proportional biosimilar substitution. **Cost-reduction levers must target the brand-utilization pathway, not generic spending which is already efficient.**
+A 35x cost-per-claim differential. The 91% brand-cost share likely reflects the GLP-1 explosion and continued biologic spending without proportional biosimilar substitution. **Cost-reduction levers must target the brand-utilization pathway, not generic spending which is already efficient.**
 
 ### 4. Florida is over-indexed on Lenalidomide and under-indexed on Adalimumab
 
@@ -112,6 +111,22 @@ The initial MySQL configuration (128 MB InnoDB buffer pool) was the wrong tool f
 
 ---
 
+## Run it
+
+1. Download **Medicare Part D Prescribers - by Provider and Drug** (2024 release) from [data.gov](https://catalog.data.gov/dataset/medicare-part-d-prescribers-by-provider-and-drug) and save it as `data/part_d_prescribers.csv` (about 4 GB; `data/` is not committed).
+2. In MySQL, create the `medicare_part_d` database and the `prescriber_drug` table.
+3. Install packages and set your MySQL password for the terminal session (it is never stored in the code):
+   ```
+   pip install -r requirements.txt
+   $env:MYSQL_PASSWORD = "your-password"      # Mac/Linux: export MYSQL_PASSWORD="your-password"
+   ```
+4. Load the data (30-50 minutes): `cd python` then `python load_data.py`
+5. Run the queries in `sql/` in order (01 to 09).
+6. Create the charts: `python visualize.py`
+7. Optional: `python export_florida.py` writes the Florida subset used in the Databricks notebook.
+
+---
+
 ## About the Author
 
 Certified Pharmacy Technician (CPhT) with 10+ years in pharmacy: oncology compounding, drug ordering and inventory at Florida Cancer Specialists, and earlier roles in 340B-covered hospitals and a Federally Qualified Health Center, including drug shortage forecasting at Tallahassee Memorial HealthCare. Pursuing a B.S. in Data Analytics at SNHU (4.0 GPA, President's List); Google Advanced Data Analytics certified.
@@ -119,5 +134,5 @@ Certified Pharmacy Technician (CPhT) with 10+ years in pharmacy: oncology compou
 Open to data analyst roles in healthcare, managed care and pharmacy benefits.
 
 - GitHub: https://github.com/wmwilliamsjr
-- Email: wwilliamsjr56@yahoo.com
+- LinkedIn: https://www.linkedin.com/in/wendell-williams-jr-a530573a7/
 - Location: Tallahassee, FL
